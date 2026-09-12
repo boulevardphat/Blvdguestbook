@@ -615,7 +615,7 @@ export default function GuestbookEditor({ guestData, onComplete }: GuestbookEdit
           <div className="animate-in fade-in slide-in-from-bottom-1">
              <div className="flex flex-col gap-3">
               <div className="flex items-center gap-2">
-                <input type="range" min="1" max="50" value={penSize} onChange={(e) => setPenSize(Number(e.target.value))} className="flex-1 accent-white h-1 bg-zinc-700 rounded-lg appearance-none cursor-pointer" />
+                <input type="range" min="1" max="50" value={penSize} onChange={(e) => setPenSize(Number(e.target.value))} className="flex-1 accent-white h-1 bg-zinc-700 rounded-none appearance-none cursor-pointer" />
                 <span className="text-[10px] font-mono w-6 text-right shrink-0">{penSize}</span>
               </div>
               {tool !== 'eraser' && (
@@ -657,7 +657,7 @@ export default function GuestbookEditor({ guestData, onComplete }: GuestbookEdit
       <div className="flex flex-col gap-2 md:gap-4 animate-in fade-in slide-in-from-left-2 overflow-y-auto custom-scrollbar">
         <label className="text-[9px] md:text-[10px] uppercase tracking-widest text-gray-400 block mb-0.5 md:mb-1">Định dạng tâm thư</label>
         
-        <div className="flex flex-col gap-2 md:gap-3 bg-zinc-800 p-2 md:p-3 rounded-sm border border-zinc-700">
+        <div className="flex flex-col gap-2 md:gap-3 bg-zinc-800 p-2 md:p-3 rounded-none border border-zinc-700">
           <select 
             className="w-full bg-zinc-900 border border-zinc-700 p-1.5 md:p-2 text-[10px] md:text-xs text-white outline-none"
             value={ltFont}
@@ -739,7 +739,7 @@ export default function GuestbookEditor({ guestData, onComplete }: GuestbookEdit
           </div>
         </div>
 
-        <div className="mt-1 md:mt-4 p-2 md:p-3 bg-zinc-900/50 border border-dashed border-zinc-700 rounded-md">
+        <div className="mt-1 md:mt-4 p-2 md:p-3 bg-zinc-900/50 border border-dashed border-zinc-700 rounded-none">
           <p className="text-[9px] md:text-[10px] text-zinc-400 italic leading-snug">
             Mẹo: Bôi đen văn bản để thay đổi định dạng từng phần. Hỗ trợ Ctrl+B, Ctrl+I, Ctrl+U.
           </p>

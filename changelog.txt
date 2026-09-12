@@ -1,0 +1,17 @@
+# NHẬT KÝ THAY ĐỔI (CHANGELOG & ROLLBACK LOG)
+
+## Lần 1: Khởi tạo và thiết kế giao diện sổ lưu bút kỷ yếu
+- Cấu trúc trang chào mừng, trình soạn thảo sổ lưu bút Canvas/Konva, xem thư viện và âm thanh nền.
+- Triển khai Firestore lưu trữ dữ liệu lưu bút và phản hồi.
+
+## Lần 2: Đồng bộ phiên bản Mobile với Desktop & Chuẩn hóa Brutalism
+- Loại bỏ toàn bộ bo góc (rounded-none, border-radius: 0) cho toàn bộ thành phần giao diện theo phong cách Boulevard1st.
+- Thay thế các liên kết ảnh nhãn dán sticker Flaticon sang CDN ổn định.
+- Tích hợp công cụ tải ảnh, thanh trượt penSize và color picker cho mobile.
+- Sắp xếp quy trình 3 bước (Sáng tạo canvas -> Viết tâm thư -> Ghi âm giọng nói).
+
+## Lần 3: Sửa lỗi tham chiếu `guestName is not defined`
+- File: `src/components/MobileGuestbookEditor.tsx`
+- Nội dung: 
+  - Thay đổi kiểm tra tên từ `guestName` chưa khai báo sang `guestData?.fullName`.
+  - Hoàn thiện luồng lưu Firestore đầy đủ cho MobileGuestbookEditor: mã hóa audio base64, trích xuất hình ảnh canvas toDataURL (pixelRatio: 2, quality: 0.8), nén dự phòng khi payload > 1MB, lưu vào collection `guestbookEntries` và gọi `onComplete()`.

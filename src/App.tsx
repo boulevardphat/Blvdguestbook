@@ -54,7 +54,6 @@ type Step = 'intro' | 'welcome' | 'editor' | 'thankyou' | 'gallery';
 export default function App() {
   const [step, setStep] = useState<Step>('intro');
   const [guestData, setGuestData] = useState<GuestData | null>(null);
-
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {

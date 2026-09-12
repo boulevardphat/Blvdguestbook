@@ -1,0 +1,172 @@
+================================================================================
+          BẢN ĐẶC TẢ CHI TIẾT GIAO DIỆN, THẨM MỸ VÀ HỆ THỐNG CSS/TAILWIND
+             Dự án: Cuốn Lưu Bút Kỷ Niệm 12A2 - Nguyễn Thuận Phát
+================================================================================
+
+Bản đặc tả thiết kế này mô tả toàn bộ định hướng thẩm mỹ, phân loại bảng màu, 
+font chữ, bố cục từng màn hình và các đoạn mã CSS/Tailwind chi tiết để xây dựng 
+giao diện độc đáo của ứng dụng Lưu Bút.
+
+- Phong cách chủ đạo: Neo-brutalisme lai với xu hướng thẩm mỹ "Brat" cá tính.
+- Ngôn ngữ thiết kế: Đậm tính nổi loạn, phá cách học trò nhưng vẫn đọng lại sự 
+  hoài niệm sâu lắng qua các khung ảnh Polaroid rời, những nét vẽ tự do 
+  và cơ chế ghi băng cassette lưu giữ âm thanh.
+
+---
+
+1. TỔNG QUAN PHONG CÁCH THẨM MỸ (AESTHETIC THEME)
+--------------------------------------------------------------------------------
+* BRAT & NEO-BRUTALISM:
+  Ứng dụng sử dụng tông xanh lục Brat đặc trưng làm màu nền nền tảng kết hợp 
+  với các đường kẻ viền (border) đen tuyền tuyệt đối đậm nét, các góc vuông vức 
+  và đổ bóng cứng phẳng (Flat Solid Shadow), không sử dụng hiệu ứng chuyển màu 
+  (gradients) hay mờ hạt (blur shadows). Điều này mang lại sự trẻ trung, cá tính 
+  và tính trực quan tuyệt đối.
+
+* COLLAGE & HANDMADE SKETCH:
+  Mô phỏng chân thực một cuốn sổ dán hình thủ công thời học sinh. Các đối tượng 
+  như văn bản tự do, sticker trang trí và hình ảnh tải lên được xắp xếp và 
+  tự do căn xoay, tạo cảm giác ngẫu hứng, đầy ắp kỷ niệm.
+
+---
+
+2. HỆ THỐNG BẢNG MÀU CHỦ ĐẠO (COLOR PALETTE)
+--------------------------------------------------------------------------------
+* Xanh Lục Brat (Primary Accent):
+  - Mã màu HEX: #8ace00
+  - Mã Tailwind:bg-brat / border-brat / text-brat
+  - Ý nghĩa: Khơi gợi tinh thần năng động, phá cách và ngập tràn sức sống Gen Z.
+
+* Sắc Đen Đậm Đặc (Deep Pitch Dark):
+  - Mã màu HEX: #000000 hoặc #18181b (zinc-900)
+  - Ý nghĩa: Dùng cho toàn bộ hệ thống phông chữ chính, đường biên, nút bấm 
+    viền dày và bóng đổ phẳng để tăng độ tương phản (High contrast mode).
+
+* Trắng Giấy / Vàng Kem Mờ (Background & Canvas Base):
+  - Mã màu HEX: #ffffff (Trắng tinh khiết cho giấy Polaroid) và #fdfaf3 (Màu sữa 
+    kem ấm áp cho không gian nền phụ).
+  - Ý nghĩa: Mang lại chiều sâu cổ điển giúp làm dịu thị giác người dùng giữa các 
+    tông xanh neon rực rỡ.
+
+* Các màu nhấn phụ cho nhãn dán (Secondary Sticker Colors):
+  - Xanh dương cổ điển, Vàng nắng, Hồng pastel và Cam đỏ giúp các chi tiết 
+    tranh vẽ thêm sống động.
+
+---
+
+3. HỆ THỐNG PHÔNG CHỮ & KIỂU CHỮ (TYPOGRAPHY)
+--------------------------------------------------------------------------------
+Ứng dụng sử dụng một hệ thống biểu hiện phông chữ phong phú nhằm phản ánh 
+bản sắc tinh nghịch nhưng đầy xúc cảm của thời học sinh:
+
+* Phông nền tảng (Sans-serif - Grotesque):
+  - "Arial Narrow", "Helvetica Neue", "Inter".
+  - Sử dụng cho toàn bộ văn bản hệ thống, chỉ dẫn giao diện, thông số kỹ thuật 
+    và các nút thao tác.
+  - Mang lại cảm giác gọn gàng, hiện đại và cực kỳ dễ đọc.
+
+* Phông tiêu đề cổ điển (Serif):
+  - "Playfair Display", "Lora", "IBM Plex Serif".
+  - Thường hiển thị dưới thể nghiêng (italics) hoặc in hoa để làm nổi bật 
+    nhân vật chính "nguyễn thuận phát", tạo nhịp điệu hoài niệm trầm ấm.
+
+* Phông viết tay tự do (Handwritten / Script):
+  - "Dancing Script", "Pacifico", "Patrick Hand".
+  - Giả lập nét bút lưu bút chân chất, dùng cho nhãn dán, chữ ký và lời nhắn 
+    trang trí dán trực tiếp lên bìa.
+
+---
+
+4. BỐ CỤC KHÔNG GIAN VÀ CẤU TRÚC GIAO DIỆN (LAYOUT WIREFRAMING)
+--------------------------------------------------------------------------------
+Hệ thống được thiết kế linh hoạt với cơ chế tự phát hiện thiết bị (Adaptive Canvas) 
+để điều chuyển giữa hai bố cục chuyên biệt:
+
+A. MÀN HÌNH CHÀO MỪNG (WelcomeScreen):
+   - Trải nghiệm tràn viền ấn tượng với tiêu đề chạy động đổi ngôn ngữ tự động.
+   - Khung Polaroid chân dung chính diện của Thuận Phát nghiêng nhẹ ngẫu hứng.
+   - Bảng đăng ký thông tin khách (Form Bento) gồm: Họ và Tên, Biệt danh, Chi đội, 
+     Trực quan hóa khu vực tải ảnh đại diện riêng bằng vòng tròn nét đứt cứng cáp.
+
+B. BỘ SOẠN THẢO LƯU BÚT ĐA PHƯƠNG TIỆN (GuestbookEditor - Desktop):
+   - Chia làm hai khối rõ rệt:
+     * Cột trái (Sidebar): Bảng công cụ vẽ/viết chuyên sâu: chọn cọ vẽ, bảng vẽ 
+       sticker, ghi âm giọng nói, đổi phông chữ và căn lề.
+     * Cột phải (Workspace): Bảng vẽ mô phỏng có độ phân giải cố định 800x600px 
+       với họa tiết chấm bi chấm bụi (dotted background), nơi người dùng trực tiếp 
+       vẽ tranh, gõ văn bản và kéo thả thay đổi vị trí kích hoạt thời gian thực.
+
+C. BỘ SOẠN THẢO DI ĐỘNG KHÔNG GIAN HẸP (MobileGuestbookEditor):
+   - Phân luồng thành 3 bước đơn giản (Stepper layout) được kiểm soát bởi dấu 
+     chấm định vị trạng thái ở thanh tiêu đề đầu trang:
+     * Bước 1 (Text): Người viết điền tâm sự, căn chỉnh định dạng chữ, hoặc 
+       thu âm lời chúc dạt dào cảm xúc.
+     * Bước 2 (Decor): Chuyển hóa sang chế độ Vẽ thực tế & dán Hình dán Sticker 
+       với kích thước bảng vẽ co giãn thông minh tỉ lệ 350x420px.
+     * Bước 3 (Submit): Kiểm duyệt tổng thể trước khi lưu, dán mác "gửi lưu bút ngay!".
+
+D. TRANG TRƯNG BÀY KÝ ỨC (Gallery):
+   - Lưới hiển thị các khung ảnh Polaroid xếp hàng dài sinh động theo trục thời gian.
+   - Cơ chế nhắm mục tiêu (Modal detail view) cho phép zoom phóng đại lời nhắn, 
+     kết xuất bản vẽ đồ họa mượt mà và kích hoạt trình phát nhạc Cassette thu nhỏ 
+     để lắng nghe giọng nói ấm áp từ người gửi gửi về.
+
+---
+
+5. CHI TIẾT CÁC LỚP CSS VÀ TAILWIND ĐẶC TRƯNG CHẤT LY TRÍ (NEO-BRUTALIST STYLING)
+--------------------------------------------------------------------------------
+
+Dưới đây là mã nguồn cài đặt phong cách thẩm mỹ Brat phẳng được dịch nghĩa qua 
+lớp cấu trúc Tailwind CSS:
+
+* Đổ bóng phẳng (Solid Flat Shadow):
+  - Mô tả: Tạo bóng đổ sâu, sắc nét không làm nhòe để vật thể nổi bật khỏi nền.
+  - Tailwind Class:
+    shadow-[4px_4px_0px_0px_#000] (Bóng tiêu chuẩn cho thẻ nhỏ)
+    shadow-[6px_6px_0px_0px_#000] (Đăng bạ bảng chọn, Polaroid lớn)
+    shadow-[8px_8px_0px_0px_#8ace00] (Đổ bóng màu Brat phản lập nổi loạn)
+  - Raw CSS tương đương:
+    .solid-flat-shadow {
+      box-shadow: 6px 6px 0px 0px #000000;
+    }
+
+* Khung ảnh Polaroid cổ điển (Polaroid Frame Style):
+  - Mô tả: Nền trắng dày, biên viền đen sắc mỏng, lề dưới rộng rầm rộ để viết tên 
+    chữ ký, kết hợp độ xoay nhẹ ngẫu nhiên thu hút người nhìn.
+  - Tailwind Class:
+    "bg-white p-3 pb-8 border-2 border-black shadow-lg transform hover:scale-105 transition-transform"
+  - Raw CSS tương đương:
+    .polaroid-container {
+      background-color: #ffffff;
+      border: 2px solid #000000;
+      padding: 12px;
+      padding-bottom: 32px;
+      transform: rotate(-3deg);
+      box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+    }
+
+* Núm xoay & Bảng chọn chức năng cá tính (Brat Interactive Buttons):
+  - Mô tả: Nền đen chữ xanh Brat, hoặc nền cam neon bóng đổ phẳng, chuyển màu khi 
+    rê chuột nhưng giữ độ sắc nét.
+  - Tailwind Class:
+    "bg-black text-brat border-2 border-black px-4 py-2 font-bold cursor-pointer hover:bg-zinc-900 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all"
+
+* Lưới hạt chấm bi cho Bảng Vẽ (Dotted Sketch Canvas Background):
+  - Mô tả: Họa tiết rải chấm tròn mờ nhỏ mô phỏng sổ ký họa lịch lãm.
+  - Raw CSS sử dụng Radial Gradient:
+    .dotted-canvas {
+      background-image: radial-gradient(#d4d4d8 1.5px, transparent 1.5px);
+      background-size: 16px 16px;
+      background-color: #ffffff;
+    }
+
+* Đường biên góc thô (Brutalist Accents):
+  - Đóng khuôn toàn bộ giao diện bằng đường biên đen đậm: `border-4 border-black` 
+    hoặc `border-2 border-black`.
+  - Triệt tiêu hoàn toàn độ bo tròn mềm mại truyền thống hoặc chỉ để một độ bo cực 
+    nhỏ tự nhiên (`rounded-none` hoặc `rounded-md`).
+
+================================================================================
+Bản đặc tả này đóng vai trò cốt lõi và kim chỉ nam để duy trì vẹn nguyên tính 
+thẩm mỹ độc bản "Brat x School memories" của trang Web Nguyễn Thuận Phát.
+================================================================================
